@@ -51,3 +51,12 @@ def parse_json(data):
 ######################################################################
 # INSERT CODE HERE
 ######################################################################
+@app.route("/health")
+def health():
+    return {"Status": "OK"}
+
+
+@app.route("/count")
+def count():
+    total_songs = db.songs.count_documents({})
+    return {"count": total_songs}
