@@ -60,3 +60,9 @@ def health():
 def count():
     total_songs = db.songs.count_documents({})
     return {"count": total_songs}
+
+
+@app.route("/song", methods=['GET'])
+def songs():
+    all_songs = list(db.songs.find({}, {"_id": 0}))
+    return {"songs": all_songs}
