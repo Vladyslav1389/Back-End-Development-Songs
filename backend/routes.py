@@ -66,3 +66,13 @@ def count():
 def songs():
     all_songs = list(db.songs.find({}, {"_id": 0}))
     return {"songs": all_songs}
+
+
+@app.route("/song/<int:id>", methods=["GET"])
+def get_song_by_id(id):
+    song = db.songs.find_one({"id": id})
+    
+    if song:
+        return parse_json(song)
+    
+    return {"message": f"song with id {id} not found"}, 404
