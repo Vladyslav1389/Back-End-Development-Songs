@@ -84,3 +84,16 @@ def create_song():
     db.songs.insert_one(song)
     inserted_song = db.songs.find_one({"id": song["id"]})
     return {"inserted id": parse_json(inserted_song)}, 201
+
+@app.route("/song/<int:id>", methods=["PUT"])
+def update_song(id):
+    old_song = db.songs.find_one({"id": id})
+    if not old_song:
+        return {"message": "song not found"}, 404
+    
+    updates = request.json
+    db.songs.update_one({"id": id}, {"$set": updates})
+    new_song = db.songs.find_one({"id": id})
+    if old_song == new_song:
+        return {"message": "song found, but nothing updated"}, 200
+    return {"message": parse_json(new_song)}, 201
