@@ -97,3 +97,11 @@ def update_song(id):
     if old_song == new_song:
         return {"message": "song found, but nothing updated"}, 200
     return {"message": parse_json(new_song)}, 201
+
+
+@app.route("/song/<int:id>", methods=["DELETE"])
+def delete_song(id):
+    result = db.songs.delete_one({"id": id})
+    if result.deleted_count == 0:
+        return {"message": "song not found"}
+    return "", 204
